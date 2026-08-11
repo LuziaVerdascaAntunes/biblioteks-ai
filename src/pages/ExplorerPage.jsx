@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react'
 import FilterPanel from '../components/FilterPanel.jsx'
 import ToolGrid from '../components/ToolGrid.jsx'
+import ResearchRationalePanel from '../components/ResearchRationalePanel.jsx'
 import tools from '../data/tools.json'
 
 const INITIAL_FILTERS = {
@@ -101,6 +102,8 @@ export default function ExplorerPage() {
           Scores reflect the state of the tool as verified below — apply your own professional judgement.
         </p>
       </div>
+
+      <ResearchRationalePanel />
 
       {/* Full-text search */}
       <div className="mb-5">
