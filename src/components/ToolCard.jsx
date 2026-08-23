@@ -59,11 +59,11 @@ export default function ToolCard({ tool }) {
     : tool.notes_en
 
   return (
-    <article className="bg-white rounded-xl border border-gray-200 p-5 flex flex-col gap-3 hover:shadow-md transition-shadow">
+    <article className="bg-white rounded-xl border border-nordic-teal/20 p-5 flex flex-col gap-3 hover:shadow-md transition-shadow">
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <h3 className="text-base font-bold text-gray-900">{tool.name}</h3>
+          <h3 className="text-base font-bold text-nordic-dark">{tool.name}</h3>
           <span className={MATURITY_CLASSES[tool.maturity]}>
             {MATURITY_LABELS[tool.maturity]}
           </span>
@@ -71,7 +71,8 @@ export default function ToolCard({ tool }) {
         {hasSv && (
           <button
             onClick={() => setShowSv((s) => !s)}
-            className="text-xs font-medium px-2 py-1 rounded border border-gray-300 text-gray-500 hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
+            aria-pressed={showSv}
+            className="text-xs font-medium px-2 py-1.5 rounded border border-nordic-teal/30 text-nordic-muted hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
             title="Toggle English / Swedish"
           >
             {showSv ? 'EN' : 'SV'}
@@ -80,10 +81,10 @@ export default function ToolCard({ tool }) {
       </div>
 
       {/* Description */}
-      <p className="text-sm text-gray-700 leading-relaxed">{description}</p>
+      <p className="text-sm text-nordic-dark leading-relaxed">{description}</p>
 
       {/* Limitation */}
-      <div className="bg-amber-50 border-l-2 border-amber-400 px-3 py-2 rounded-r text-xs text-amber-900">
+      <div className="bg-amber-50 border border-amber-200 rounded px-3 py-2 text-xs text-amber-900">
         <span className="font-semibold">Limitation: </span>
         {notes}
       </div>
@@ -103,8 +104,8 @@ export default function ToolCard({ tool }) {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-100">
-        <span className="text-xs text-gray-400">Verified {tool.last_verified}</span>
+      <div className="flex items-center justify-between mt-auto pt-2 border-t border-nordic-teal/10">
+        <span className="text-xs text-nordic-muted">Verified {tool.last_verified}</span>
         <div className="flex gap-3">
           {tool.official_url && (
             <a

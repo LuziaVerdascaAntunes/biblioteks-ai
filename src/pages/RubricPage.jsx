@@ -43,25 +43,26 @@ export default function RubricPage() {
   const [showSv, setShowSv] = useState(false)
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">The Evaluation Rubric</h1>
-          <p className="text-gray-600 text-sm max-w-2xl">
+          <h1 className="text-2xl font-bold text-nordic-dark mb-1">The Evaluation Rubric</h1>
+          <p className="text-nordic-muted text-sm max-w-2xl">
             Every tool in Biblioteks-AI is scored against these six criteria.
             The rubric is published openly so that any library can run their own evaluation.
           </p>
         </div>
         <button
           onClick={() => setShowSv((s) => !s)}
-          className="text-xs font-medium px-3 py-1.5 rounded border border-gray-300 text-gray-500 hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
+          aria-pressed={showSv}
+          className="text-xs font-medium px-3 py-1.5 rounded border border-nordic-teal/30 text-nordic-muted hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
         >
           {showSv ? 'Show EN' : 'Visa SV'}
         </button>
       </div>
 
       {showSv && (
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-sm text-blue-800">
+        <div className="bg-nordic-teal/10 border border-nordic-teal/30 rounded-lg p-4 mb-6 text-sm text-nordic-dark">
           <p className="font-semibold mb-1">Svenska sammanfattning</p>
           <p>
             Utvärderingsrubrik för AI-verktyg i nordiska biblioteksflöden. Sex kriterier mäter
@@ -75,23 +76,23 @@ export default function RubricPage() {
       {/* Criteria table */}
       <div className="space-y-4 mb-8">
         {CRITERIA.map((c, i) => (
-          <div key={i} className="bg-white rounded-xl border border-gray-200 p-5">
+          <div key={i} className="bg-white rounded-xl border border-nordic-teal/20 p-5">
             <div className="flex items-start justify-between gap-2 mb-2">
-              <h2 className="font-semibold text-gray-900">{c.name}</h2>
-              <span className="text-xs font-mono bg-gray-100 text-gray-600 px-2 py-0.5 rounded flex-shrink-0">
+              <h2 className="font-semibold text-nordic-dark">{c.name}</h2>
+              <span className="text-xs font-mono bg-nordic-sand text-nordic-muted px-2 py-0.5 rounded flex-shrink-0">
                 {c.scoring}
               </span>
             </div>
-            <p className="text-sm text-gray-700 mb-2">{c.what}</p>
-            <p className="text-xs text-gray-500 italic">{c.notes}</p>
+            <p className="text-sm text-nordic-dark mb-2">{c.what}</p>
+            <p className="text-xs text-nordic-muted italic">{c.notes}</p>
           </div>
         ))}
       </div>
 
       {/* Download section */}
-      <div className="bg-nordic-sand rounded-xl p-5 border border-gray-200">
-        <h2 className="font-semibold text-gray-900 mb-1">Run your own evaluation</h2>
-        <p className="text-sm text-gray-600 mb-3">
+      <div className="bg-nordic-sand rounded-xl p-5 border border-nordic-teal/20">
+        <h2 className="font-semibold text-nordic-dark mb-1">Run your own evaluation</h2>
+        <p className="text-sm text-nordic-muted mb-3">
           Download the CSV template to evaluate tools relevant to your own institution.
           The rubric is the same one used here — applying it yourself produces a score
           grounded in your specific collection, system landscape, and professional context.
@@ -99,14 +100,14 @@ export default function RubricPage() {
         <a
           href="rubric-template.csv"
           download
-          className="inline-flex items-center gap-2 px-4 py-2 bg-nordic-blue text-white rounded-lg text-sm font-medium hover:bg-blue-900 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-nordic-blue text-white rounded-lg text-sm font-medium hover:bg-nordic-dark transition-colors"
         >
           ↓ Download rubric template (CSV)
         </a>
-        <p className="text-xs text-gray-400 mt-2">
+        <p className="text-xs text-nordic-muted mt-2">
           MIT licence · Free to adapt and republish
         </p>
       </div>
-    </div>
+    </main>
   )
 }
