@@ -95,8 +95,8 @@ export default function ExplorerPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       {/* Intro */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 mb-1">AI Tool Explorer</h1>
-        <p className="text-gray-600 text-sm max-w-2xl">
+        <h1 className="text-2xl font-bold text-nordic-dark mb-1">AI Tool Explorer</h1>
+        <p className="text-nordic-muted text-sm max-w-2xl">
           Start with the task you need to solve. Each tool has been evaluated against a
           six-criterion rubric designed for Nordic cataloguing workflows.
           Scores reflect the state of the tool as verified below — apply your own professional judgement.
@@ -114,10 +114,10 @@ export default function ExplorerPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search tools by name, description, or notes…"
-          className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-nordic-teal focus:border-transparent"
+          className="w-full rounded-lg border border-nordic-teal/30 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-nordic-teal focus:border-transparent"
         />
         {query.trim() && (
-          <p className="mt-1.5 text-xs text-gray-500">
+          <p className="mt-1.5 text-xs text-nordic-muted">
             {filteredTools.length} result{filteredTools.length === 1 ? '' : 's'} for “{query.trim()}”
           </p>
         )}
@@ -131,7 +131,7 @@ export default function ExplorerPage() {
               {chip.label}
               <button
                 onClick={() => removeChip(chip.key, chip.value)}
-                className="ml-1 hover:text-red-200 font-bold leading-none"
+                className="ml-1 p-1 hover:text-red-200 font-bold leading-none"
                 aria-label={`Remove ${chip.label} filter`}
               >
                 ×

@@ -31,25 +31,26 @@ export default function LandscapePage() {
   const [showSv, setShowSv] = useState(false)
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">Nordic AI Landscape</h1>
-          <p className="text-gray-600 text-sm max-w-2xl">
+          <h1 className="text-2xl font-bold text-nordic-dark mb-1">Nordic AI Landscape</h1>
+          <p className="text-nordic-muted text-sm max-w-2xl">
             Context for understanding why certain tools exist, what institutional infrastructure
             supports them, and where the Nordic region sits in the European AI landscape.
           </p>
         </div>
         <button
           onClick={() => setShowSv((s) => !s)}
-          className="text-xs font-medium px-3 py-1.5 rounded border border-gray-300 text-gray-500 hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
+          aria-pressed={showSv}
+          className="text-xs font-medium px-3 py-1.5 rounded border border-nordic-teal/30 text-nordic-muted hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
         >
           {showSv ? 'Show EN' : 'Visa SV'}
         </button>
       </div>
 
       {showSv && (
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-sm text-blue-800">
+        <div className="bg-nordic-teal/10 border border-nordic-teal/30 rounded-lg p-4 mb-6 text-sm text-nordic-dark">
           <p className="font-semibold mb-1">Svenska sammanfattning</p>
           <p>
             KB och KBLab leder det nordiska biblioteks-AI-arbetet med öppna modeller som KB-BERT och
@@ -62,10 +63,10 @@ export default function LandscapePage() {
 
       <div className="space-y-6">
         {SECTIONS.map((section, i) => (
-          <section key={i} className="bg-white rounded-xl border border-gray-200 p-6">
-            <h2 className="font-bold text-gray-900 mb-3 text-lg">{section.title}</h2>
+          <section key={i} className="bg-white rounded-xl border border-nordic-teal/20 p-6">
+            <h2 className="font-bold text-nordic-dark mb-3 text-lg">{section.title}</h2>
             {section.body.split('\n\n').map((para, j) => (
-              <p key={j} className="text-sm text-gray-700 leading-relaxed mb-3 last:mb-0">
+              <p key={j} className="text-sm text-nordic-dark leading-relaxed mb-3 last:mb-0">
                 {para}
               </p>
             ))}
@@ -74,8 +75,8 @@ export default function LandscapePage() {
       </div>
 
       {/* Resources */}
-      <div className="mt-8 bg-gray-50 rounded-xl border border-gray-200 p-5">
-        <h2 className="font-semibold text-gray-900 mb-3">Key links</h2>
+      <div className="mt-8 bg-nordic-sand rounded-xl border border-nordic-teal/20 p-5">
+        <h2 className="font-semibold text-nordic-dark mb-3">Key links</h2>
         <ul className="space-y-2 text-sm">
           {[
             { label: 'KBLab — National Library of Sweden AI research', url: 'https://kb.se/samverkan-och-utveckling/forskning-och-innovation/kblab.html' },
@@ -96,6 +97,6 @@ export default function LandscapePage() {
           ))}
         </ul>
       </div>
-    </div>
+    </main>
   )
 }

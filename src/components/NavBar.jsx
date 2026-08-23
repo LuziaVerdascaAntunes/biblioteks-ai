@@ -16,25 +16,26 @@ export default function NavBar({ activePage, onNavigate }) {
               onClick={() => onNavigate('explorer')}
               className="text-left group"
             >
-              <span className="block text-lg font-bold tracking-tight group-hover:text-teal-200 transition-colors">
+              <span className="block text-lg font-bold tracking-tight group-hover:text-nordic-teal/80 transition-colors">
                 Biblioteks-AI
               </span>
-              <span className="block text-xs text-blue-200 font-normal">
+              <span className="block text-xs text-white/70 font-normal">
                 AI tools for Nordic librarians
               </span>
             </button>
           </div>
 
-          <nav>
+          <nav aria-label="Main navigation">
             <ul className="flex gap-1 sm:gap-2">
               {PAGES.map((page) => (
                 <li key={page.id}>
                   <button
                     onClick={() => onNavigate(page.id)}
+                    aria-current={activePage === page.id ? 'page' : undefined}
                     className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                       activePage === page.id
                         ? 'bg-white text-nordic-blue'
-                        : 'text-blue-100 hover:bg-blue-700 hover:text-white'
+                        : 'text-white/80 hover:bg-nordic-dark hover:text-white'
                     }`}
                   >
                     {page.label}

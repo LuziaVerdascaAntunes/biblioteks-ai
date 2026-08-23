@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useId } from 'react'
 
 const TASK_OPTIONS = [
   { value: 'subject_indexing',    label: 'Subject indexing' },
@@ -42,6 +42,7 @@ const MATURITY_OPTIONS = [
 
 function FilterGroup({ title, options, selected, onChange }) {
   const [open, setOpen] = useState(true)
+  const chipsId = useId()
 
   function toggle(value) {
     onChange(
@@ -52,26 +53,29 @@ function FilterGroup({ title, options, selected, onChange }) {
   }
 
   return (
-    <div className="border-b border-gray-200 pb-3 mb-3">
+    <div className="border-b border-nordic-teal/20 pb-3 mb-3">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center justify-between w-full text-sm font-semibold text-gray-700 mb-2 hover:text-nordic-blue transition-colors"
+        aria-expanded={open}
+        aria-controls={chipsId}
+        className="flex items-center justify-between w-full text-sm font-semibold text-nordic-dark mb-2 hover:text-nordic-blue transition-colors"
       >
         <span>{title}</span>
-        <span className="text-gray-400">{open ? '▲' : '▼'}</span>
+        <span className="text-nordic-muted">{open ? '▲' : '▼'}</span>
       </button>
       {open && (
-        <div className="flex flex-wrap gap-1.5">
+        <div id={chipsId} className="flex flex-wrap gap-1.5">
           {options.map((opt) => {
             const active = selected.includes(opt.value)
             return (
               <button
                 key={opt.value}
                 onClick={() => toggle(opt.value)}
-                className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                aria-pressed={active}
+                className={`px-2.5 py-2 rounded-full text-xs font-medium border transition-colors ${
                   active
                     ? 'bg-nordic-blue text-white border-nordic-blue'
-                    : 'bg-white text-gray-600 border-gray-300 hover:border-nordic-blue hover:text-nordic-blue'
+                    : 'bg-white text-nordic-dark border-nordic-teal/30 hover:border-nordic-blue hover:text-nordic-blue'
                 }`}
               >
                 {opt.label}
@@ -97,9 +101,9 @@ export default function FilterPanel({ filters, onChange, totalCount, filteredCou
 
   return (
     <aside className="w-full lg:w-64 flex-shrink-0">
-      <div className="bg-white rounded-xl border border-gray-200 p-4 sticky top-4">
+      <div className="bg-white rounded-xl border border-nordic-teal/20 p-4 sticky top-4">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wide">
+          <h2 className="text-sm font-bold text-nordic-dark uppercase tracking-wide">
             Filter tools
           </h2>
           {hasActiveFilters && (
@@ -112,8 +116,8 @@ export default function FilterPanel({ filters, onChange, totalCount, filteredCou
           )}
         </div>
 
-        <p className="text-xs text-gray-500 mb-4">
-          Showing <span className="font-semibold text-gray-800">{filteredCount}</span> of{' '}
+        <p className="text-xs text-nordic-muted mb-4">
+          Showing <span className="font-semibold text-nordic-dark">{filteredCount}</span> of{' '}
           {totalCount} tools
         </p>
 
@@ -131,7 +135,7 @@ export default function FilterPanel({ filters, onChange, totalCount, filteredCou
         />
 
         <details className="mt-1">
-          <summary className="text-xs font-semibold text-gray-500 uppercase tracking-wide cursor-pointer hover:text-gray-700 mb-2 select-none">
+          <summary className="text-xs font-semibold text-nordic-muted uppercase tracking-wide cursor-pointer hover:text-nordic-dark mb-2 select-none">
             More filters
           </summary>
           <div className="mt-3">
