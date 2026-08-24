@@ -55,7 +55,7 @@ export default function RubricPage() {
         <button
           onClick={() => setShowSv((s) => !s)}
           aria-pressed={showSv}
-          className="text-xs font-medium px-3 py-1.5 rounded border border-nordic-teal/30 text-nordic-muted hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
+          className="text-xs font-medium px-3 py-2.5 rounded border border-nordic-teal/30 text-nordic-muted hover:border-nordic-teal hover:text-nordic-teal transition-colors flex-shrink-0"
         >
           {showSv ? 'Show EN' : 'Visa SV'}
         </button>

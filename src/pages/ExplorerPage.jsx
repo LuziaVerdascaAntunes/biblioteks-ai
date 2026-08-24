@@ -131,7 +131,7 @@ export default function ExplorerPage() {
               {chip.label}
               <button
                 onClick={() => removeChip(chip.key, chip.value)}
-                className="ml-1 p-1 hover:text-red-200 font-bold leading-none"
+                className="ml-1 p-1 hover:opacity-60 font-bold leading-none"
                 aria-label={`Remove ${chip.label} filter`}
               >
                 ×
