@@ -17,7 +17,6 @@ export default {
       },
       fontFamily: {
         sans:  ['Roboto Flex', 'system-ui', 'sans-serif'],
-        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
         mono:  ['IBM Plex Mono', 'Courier New', 'monospace'],
       }
     },

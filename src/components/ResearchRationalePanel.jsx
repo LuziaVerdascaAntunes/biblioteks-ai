@@ -63,7 +63,7 @@ export default function ResearchRationalePanel() {
         }`}
       >
         <div className="bg-nordic-sand border border-nordic-teal/30 rounded-lg p-5">
-          <h2 className="text-sm font-semibold text-nordic-dark mb-2 font-serif">
+          <h2 className="text-sm font-semibold text-nordic-dark mb-2">
             About the evaluation rubric
           </h2>
           <p className="text-xs text-nordic-dark/80 leading-relaxed mb-4 max-w-2xl">
